@@ -323,6 +323,10 @@ def callback():
             return render_template('login.html', error="Failed to get user ID from Google"), 400
         
         user_email = user_info.get('email', '')
+        # Doar conturile organizatiei: 'hd' lipseste la conturile Google personale
+        if user_info.get('hd') != 'lastchance.ro' or not user_email.lower().endswith('@lastchance.ro'):
+            print(f"Login refuzat, cont din afara organizatiei: {user_email}")
+            return render_template('login.html', error="Acces permis doar conturilor @lastchance.ro"), 403
         user_name = user_info.get('name', user_email or 'Unknown')
         user_picture = user_info.get('picture', '')
         
